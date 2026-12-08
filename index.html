@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundstrap Learn</title>
+  <meta name="description" content="Materi workshop interaktif dari Foundstrap Studio. Buka, ikuti step by step, dan ulangi kapan saja.">
+  <meta property="og:title" content="Foundstrap Learn">
+  <meta property="og:description" content="Materi workshop interaktif dari Foundstrap Studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://learn.foundstrap.com/">
+  <meta name="theme-color" content="#f3ede3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Sometype+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Same visual language as /pixel-to-production (cream paper, ink outlines, lime highlight). */
+    :root {
+      --bg: #f3ede3; --paper: #fbf8f2; --card: #fffdf9;
+      --ink: #23201c; --ink-2: #5d564c; --muted: #8c8478;
+      --line: #ded5c6; --line-2: #cfc4b2;
+      --accent: #ff6a3d; --accent-soft: #ffe3d8;
+      --lime: #d7ecb5; --green: #3f9b5a;
+      --blue-soft: #dbe6fa; --purple-soft: #e7e0fa; --yellow-soft: #fbefc9;
+      --mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
+      --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --display: "Space Grotesk", system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #171513; --paper: #1e1b18; --card: #24211d;
+      --ink: #f1ebe1; --ink-2: #c9c0b2; --muted: #8f877b;
+      --line: #3a352f; --line-2: #4a443c;
+      --accent: #ff7a50; --accent-soft: #4a2a1f;
+      --lime: #33402a; --green: #6cc485;
+      --blue-soft: #1f2a40; --purple-soft: #2b2541; --yellow-soft: #3d3420;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* top bar */
+    .top { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 19px; }
+    .brand mark { background: var(--lime); color: var(--ink); padding: 0 5px; border-radius: 3px; }
+    .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .icon-btn:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 64px 56px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--ink-2); background: var(--card); border: 1px solid var(--line-2); border-radius: 99px; padding: 3px 12px; }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    h1 { font-family: var(--display); font-size: clamp(36px, 5.2vw, 56px); line-height: 1.04; letter-spacing: -.02em; margin: 18px 0 16px; text-wrap: balance; }
+    h1 .hl { background: linear-gradient(transparent 58%, var(--lime) 58%); }
+    .lead { font-size: 18px; color: var(--ink-2); max-width: 34em; margin: 0 0 28px; }
+    .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); font-weight: 700; text-decoration: none; background: var(--card); white-space: nowrap; }
+    .btn.primary { background: var(--lime); }
+    .btn:active { transform: translateY(3px); box-shadow: none; }
+    .url { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+    /* hero picture: browser window showing the workshop */
+    .win { position: relative; background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); overflow: hidden; }
+    .win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1.5px solid var(--ink); }
+    .win-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .win-url { margin-left: 10px; flex: 1; font-family: var(--mono); font-size: 12px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line-2); border-radius: 99px; padding: 2px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .win-body { display: grid; grid-template-columns: 38% 1fr; min-height: 300px; }
+    .win-side { border-right: 1px solid var(--line); padding: 14px 12px; background: var(--paper); }
+    .win-side div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 5px 6px; border-radius: 6px; color: var(--ink-2); }
+    .win-side svg { flex: none; }
+    .win-side .on { background: var(--lime); color: var(--ink); font-weight: 700; border: 1px solid var(--ink); }
+    .win-main { padding: 18px; background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px, var(--card); }
+    .flow { display: grid; gap: 10px; }
+    .node { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 0 2px 0 var(--ink); padding: 9px 12px; opacity: 0; transform: translateY(8px); animation: pop .5s cubic-bezier(.2,.8,.3,1.2) forwards; }
+    .node b { font-family: var(--display); font-size: 15px; }
+    .node small { display: block; color: var(--muted); font-size: 12px; line-height: 1.2; }
+    .node .n { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 7px; font-family: var(--mono); font-size: 12px; font-weight: 700; border: 1px solid var(--ink); }
+    @keyframes pop { to { opacity: 1; transform: none; } }
+
+    /* workshop list */
+    .band { padding-block: 8px 72px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    h2 { font-family: var(--display); font-size: 30px; letter-spacing: -.01em; margin: 0; }
+    .sec-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .card.feat { border: 1.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; grid-column: 1 / -1; }
+    .tag { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 10px; border-radius: 99px; border: 1.5px solid currentColor; }
+    .tag.live { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+    .tag.kind { color: var(--accent); background: var(--accent-soft); }
+    .card h3 { font-family: var(--display); font-size: 32px; line-height: 1.1; margin: 10px 0 4px; letter-spacing: -.01em; }
+    .tagline { color: var(--ink-2); margin: 0 0 18px; }
+    .meta { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+    .meta li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+    .meta svg { margin-top: 3px; color: var(--ink-2); }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-self: start; }
+    .stat { background: var(--paper); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 14px; min-width: 112px; }
+    .stat b { display: block; font-family: var(--display); font-size: 26px; line-height: 1.1; }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+    .feat .ctas { grid-column: 1 / -1; }
+    .speaker { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+    .avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--yellow-soft); border: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: var(--ink); }
+    .speaker b { color: var(--ink); }
+    .soon { border-style: dashed; border-color: var(--line-2); background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 220px; }
+    .soon .tag { align-self: flex-start; color: var(--muted); }
+    .soon h3 { font-size: 22px; color: var(--ink-2); }
+    .soon p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 40px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .card.feat { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+      .stat { min-width: 0; padding: 8px; text-align: center; }
+      .stat b { font-size: 20px; }
+      .stat span { font-size: 11px; }
+      .win-body { grid-template-columns: 1fr; }
+      .win-side { display: none; }
+      .btn { width: 100%; justify-content: space-between; }
+      h2 { font-size: 24px; }
+      .card h3 { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .node { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--accent)"/><rect x="18" y="18" width="12" height="12" rx="6" fill="var(--ink)"/><path d="M14 8h6a4 4 0 0 1 4 4v6" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M21 15l3 3 3-3" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Foundstrap <mark>Learn</mark></span>
+    </a>
+    <button class="icon-btn" id="themeBtn" aria-label="Ganti mode gelap/terang">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Materi workshop interaktif</span>
+        <h1>Belajar dari praktik, <span class="hl">step by step</span>.</h1>
+        <p class="lead">Foundstrap Learn berisi materi workshop dari Foundstrap Studio. Ikuti saat sesi berjalan, lalu buka lagi di rumah untuk mengulang setiap langkah.</p>
+        <div class="ctas">
+          <a class="btn primary" href="pixel-to-production/">Buka materi Pixel to Production
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="url">learn.foundstrap.com/pixel-to-production</p>
+      </div>
+
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <i style="background:#d9534f"></i><i style="background:#f2c14e"></i><i style="background:#3f9b5a"></i>
+          <span class="win-url">learn.foundstrap.com/pixel-to-production</span>
+        </div>
+        <div class="win-body">
+          <div class="win-side" id="side"></div>
+          <div class="win-main"><div class="flow" id="flow"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap band" id="workshop">
+      <div class="sec-head">
+        <h2>Workshop</h2>
+        <p>Pilih materi, lalu ikuti dari step 1.</p>
+      </div>
+      <div class="grid">
+        <article class="card feat">
+          <div>
+            <div class="tags"><span class="tag live">TERSEDIA</span><span class="tag kind">KULIAH UMUM</span></div>
+            <h3>Pixel to Production</h3>
+            <p class="tagline">Kamu yang desain websitenya, AI yang bantu produksi live-nya. Dari desain Figma ke portfolio online di GitHub Pages dalam 2 jam.</p>
+            <ul class="meta">
+              <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rabu, 9 Desember 2026 · 13.00–15.00 WIB</span></li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Lab Cintiq IK1.03.08 (Lt 3, FIK) · Telkom University</span></li>
+              <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Untuk mahasiswa DKV · tanpa pengalaman coding</span></li>
+            </ul>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>10</b><span>modul</span></div>
+            <div class="stat"><b>41</b><span>step</span></div>
+            <div class="stat"><b>2</b><span>jam</span></div>
+            <div class="stat"><b>Rp0</b><span>tools</span></div>
+          </div>
+          <div class="ctas">
+            <a class="btn primary" href="pixel-to-production/">Mulai materi
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn" href="pixel-to-production/#m4-2">Langsung ke prompt AI</a>
+          </div>
+          <div class="speaker">
+            <span class="avatar">IF</span>
+            <span><b>Imam Firmansyah</b><br>Co-founder &amp; Tech Lead, Foundstrap Studio</span>
+          </div>
+        </article>
+
+        <article class="card soon">
+          <span class="tag">SEGERA</span>
+          <h3>Workshop berikutnya</h3>
+          <p>Materi baru akan muncul di halaman ini. Simpan alamat learn.foundstrap.com.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Foundstrap Studio</span>
+      <span>learn.foundstrap.com</span>
+    </div>
+  </footer>
+
+  <script>
+  {
+    const THEME = 'p2p-theme';
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem(THEME); } catch (e) {}
+    const set = (t) => { root.setAttribute('data-theme', t); try { localStorage.setItem(THEME, t); } catch (e) {} };
+    set(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    document.getElementById('themeBtn').addEventListener('click', () => set(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const folder = (c) => `<svg viewBox="0 0 24 24" width="15" height="15"><path d="M2.5 6.5a2 2 0 0 1 2-2h4.6l2 2.2h8.4a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="${c}"/></svg>`;
+    const mods = [['Mulai di Sini', '#ff6a3d'], ['Akun GitHub', '#3f9b5a'], ['Siapkan Desain', '#f2c14e'], ['Konversi dengan AI', '#4a7bd0'], ['Upload ke GitHub', '#8c8478'], ['Go Live', '#3f9b5a']];
+    document.getElementById('side').innerHTML = mods.map(([n, c], i) => `<div class="${i === 3 ? 'on' : ''}">${folder(c)}${n}</div>`).join('');
+    const flow = [['Figma', 'desain kamu', 'var(--yellow-soft)'], ['AI', 'Gemini Canvas', 'var(--purple-soft)'], ['GitHub', 'simpan online', 'var(--blue-soft)'], ['LIVE', 'nama.github.io', 'var(--lime)']];
+    document.getElementById('flow').innerHTML = flow.map(([t, s, bg], i) => `<div class="node" style="animation-delay:${0.15 + i * 0.2}s"><span class="n" style="background:${bg}">${i + 1}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('');
+  }
+  </script>
+</body>
+</html>
