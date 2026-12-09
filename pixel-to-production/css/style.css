@@ -476,3 +476,7 @@ code {
 .module-item .mcount { margin-top: 1px; }
 .step-sub button { align-items: flex-start; }
 .step-sub .ficon { margin-top: 3px; }
+.mini-table td code { white-space: nowrap; }
+.dl-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink); background: var(--lime); color: var(--ink) !important; font-weight: 700; text-decoration: none !important; }
+.dl-btn:active { transform: translateY(2px); box-shadow: none; }
+[data-theme="dark"] .dl-btn { color: #f1ebe1 !important; }

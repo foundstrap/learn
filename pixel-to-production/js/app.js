@@ -6,7 +6,8 @@
 
   /* flat list of steps */
   const FLAT = [];
-  MODULES.forEach((m, mi) => m.steps.forEach((s, si) => FLAT.push({ m, mi, s, si, key: `m${mi}-${si + 1}` })));
+  MODULES.forEach((m, mi) => m.steps.forEach((s, si) => FLAT.push({ m, mi, s, si, opt: !!m.optional, key: `m${mi}-${si + 1}` })));
+  const CORE = FLAT.filter((f) => !f.opt);
 
   let done = new Set();
   try { done = new Set(JSON.parse(localStorage.getItem(STORE) || '[]')); } catch (e) { /* ignore */ }
@@ -85,17 +86,19 @@
     $('moduleList').innerHTML = MODULES.map((m, mi) => {
       const n = m.steps.filter((_, si) => done.has(`m${mi}-${si + 1}`)).length;
       const open = openMods.has(mi);
-      return `<li class="module-item ${open ? 'open' : ''} ${moduleDone(mi) ? 'done' : ''}">
+      const mdone = !m.optional && moduleDone(mi);
+      return `<li class="module-item ${open ? 'open' : ''} ${mdone ? 'done' : ''}">
         <button data-mod="${mi}" aria-expanded="${open}">
           <svg class="chev" viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="folder" style="color:${m.color}">${open ? ICON.folderOpen : ICON.folder}${moduleDone(mi) ? '<span class="folder-ok">' + ICON.check + '</span>' : ''}</span>
+          <span class="folder" style="color:${m.color}">${open ? ICON.folderOpen : ICON.folder}${mdone ? '<span class="folder-ok">' + ICON.check + '</span>' : ''}</span>
           <span class="mname">${pad(mi)}. ${esc(m.title)}</span>
-          <span class="mcount">${n}/${m.steps.length}</span>
+          <span class="mcount">${m.optional ? 'opsional' : `${n}/${m.steps.length}`}</span>
         </button>
         <ol class="step-sub">${m.steps.map((s, si) => {
           const k = `m${mi}-${si + 1}`;
           const isCur = cs.mi === mi && cs.si === si;
-          return `<li><button data-go="${k}" class="${isCur ? 'current' : ''}"><span class="ficon ${done.has(k) ? 'ok' : ''}">${done.has(k) ? ICON.check : ICON.file}</span><span class="stitle">${esc(s.title)}</span></button></li>`;
+          const ok = !m.optional && done.has(k);
+          return `<li><button data-go="${k}" class="${isCur ? 'current' : ''}"><span class="ficon ${ok ? 'ok' : ''}">${ok ? ICON.check : ICON.file}</span><span class="stitle">${esc(s.title)}</span></button></li>`;
         }).join('')}</ol>
       </li>`;
     }).join('');
@@ -105,21 +108,22 @@
       renderSidebar();
     }));
     $('moduleList').querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { go(b.dataset.go); closeDrawer(); }));
-    const total = FLAT.length;
+    const total = CORE.length;
+    const nDone = CORE.filter((f) => done.has(f.key)).length;
     $('totalSteps').textContent = `${total} step`;
-    $('progressText').textContent = `${done.size} / ${total}`;
-    $('progressFill').style.width = `${(done.size / total) * 100}%`;
+    $('progressText').textContent = `${nDone} / ${total}`;
+    $('progressFill').style.width = `${(nDone / total) * 100}%`;
   }
 
   /* ---------- status chips (derived from progress) ---------- */
   function renderStatus() {
-    const has = (mi) => moduleDone(mi);
+    const has = (id) => moduleDone(MODULES.findIndex((m) => m.id === id));
     const chips = [
-      ['AKUN GITHUB', has(2)],
-      ['DESAIN SIAP', has(3)],
-      ['KODE DARI AI', has(4)],
-      ['DI GITHUB', has(5)],
-      ['LIVE', has(6)],
+      ['AKUN GITHUB', has('github')],
+      ['TOOLS SIAP', has('tools')],
+      ['WEBSITE JADI', has('build')],
+      ['LIVE', has('live')],
+      ['REVISI', has('iterasi')],
     ];
     $('statusRow').innerHTML = chips.map(([k, ok]) => `<div class="status-chip ${ok ? 'ok' : ''}"><span class="k">${k}</span><span class="v">${ok ? '✓ selesai' : '—'}</span></div>`).join('');
   }
@@ -132,7 +136,7 @@
     $('crumb').textContent = `${pad(mi)}. ${m.title}  /  Step ${si + 1} dari ${m.steps.length}`;
     $('lessonTitle').textContent = m.title;
     $('lessonSub').textContent = m.sub;
-    $('badges').innerHTML = `<span class="badge y">⏱ menit ${esc(m.minutes)}</span><span class="badge g">${esc(m.level)}</span><span class="badge p">☰ ${m.steps.length} step</span>`;
+    $('badges').innerHTML = `<span class="badge y">⏱ ${/^\d/.test(m.minutes) ? "menit " : ""}${esc(m.minutes)}</span><span class="badge g">${esc(m.level)}</span><span class="badge p">☰ ${m.steps.length} step</span>`;
 
     $('visual').innerHTML = renderVisual(s.visual);
 
@@ -159,7 +163,7 @@
     $('prevBtn').disabled = cur === 0;
     const next = FLAT[cur + 1];
     const arrow = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    $('nextBtn').innerHTML = next ? `<span>Lanjut: ${esc(next.s.short || next.s.title)}</span>${arrow}` : `<span>Tandai selesai 🎉</span>`;
+    $('nextBtn').innerHTML = next ? `<span>Lanjut: ${esc(next.s.short || next.s.title)}</span>${arrow}` : `<span>Selesai 🎉</span>`;
 
     $('learnList').innerHTML = m.learn.map((l, i) => {
       const ok = m.steps.some((st, sj) => (st.learn === i) && done.has(`m${mi}-${sj + 1}`));
@@ -180,9 +184,11 @@
     if (window.innerWidth < 860) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function next() {
-    done.add(FLAT[cur].key); save();
-    if (cur < FLAT.length - 1) go(FLAT[cur + 1].key);
-    else { render(); toast('Semua step selesai. Website kamu live! 🎉'); }
+    const f = FLAT[cur], nx = FLAT[cur + 1];
+    if (!f.opt) { done.add(f.key); save(); }
+    if (!f.opt && (!nx || nx.opt) && CORE.every((c) => done.has(c.key))) toast('Semua step workshop selesai. Website kamu live! 🎉');
+    if (nx) go(nx.key);
+    else { render(); toast('Take-home selesai. Selamat bereksplorasi!'); }
   }
   function prev() { if (cur > 0) go(FLAT[cur - 1].key); }
   function replay() { $('visual').innerHTML = renderVisual(FLAT[cur].s.visual); }
@@ -273,7 +279,7 @@
   const start = location.hash.slice(1);
   if (FLAT.some((f) => f.key === start)) go(start, false);
   else {
-    const firstOpen = FLAT.findIndex((f) => !done.has(f.key));
+    const firstOpen = FLAT.findIndex((f) => !f.opt && !done.has(f.key));
     go(FLAT[firstOpen >= 0 ? firstOpen : 0].key);
   }
 })();

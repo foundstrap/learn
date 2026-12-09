@@ -180,7 +180,7 @@
           <div>
             <div class="tags"><span class="tag live">TERSEDIA</span><span class="tag kind">KULIAH UMUM</span></div>
             <h3>Pixel to Production</h3>
-            <p class="tagline">Kamu yang desain websitenya, AI yang bantu produksi live-nya. Dari desain Figma ke portfolio online di GitHub Pages dalam 2 jam.</p>
+            <p class="tagline">Kamu yang mengarahkan, AI agent yang mengerjakan. Bangun portfolio online dengan Google Antigravity dan publikasikan di GitHub Pages dalam 2 jam.</p>
             <ul class="meta">
               <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rabu, 9 Desember 2026 · 13.00–15.00 WIB</span></li>
               <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Lab Cintiq IK1.03.08 (Lt 3, FIK) · Telkom University</span></li>
@@ -188,8 +188,8 @@
             </ul>
           </div>
           <div class="stats">
-            <div class="stat"><b>10</b><span>modul</span></div>
-            <div class="stat"><b>41</b><span>step</span></div>
+            <div class="stat"><b>8</b><span>modul</span></div>
+            <div class="stat"><b>38</b><span>step</span></div>
             <div class="stat"><b>2</b><span>jam</span></div>
             <div class="stat"><b>Rp0</b><span>tools</span></div>
           </div>
@@ -234,7 +234,7 @@
     const folder = (c) => `<svg viewBox="0 0 24 24" width="15" height="15"><path d="M2.5 6.5a2 2 0 0 1 2-2h4.6l2 2.2h8.4a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="${c}"/></svg>`;
     const mods = [['Mulai di Sini', '#ff6a3d'], ['Akun GitHub', '#3f9b5a'], ['Siapkan Desain', '#f2c14e'], ['Konversi dengan AI', '#4a7bd0'], ['Upload ke GitHub', '#8c8478'], ['Go Live', '#3f9b5a']];
     document.getElementById('side').innerHTML = mods.map(([n, c], i) => `<div class="${i === 3 ? 'on' : ''}">${folder(c)}${n}</div>`).join('');
-    const flow = [['Figma', 'desain kamu', 'var(--yellow-soft)'], ['AI', 'Gemini Canvas', 'var(--purple-soft)'], ['GitHub', 'simpan online', 'var(--blue-soft)'], ['LIVE', 'nama.github.io', 'var(--lime)']];
+    const flow = [['Starter kit', 'desain + AGENTS.md', 'var(--yellow-soft)'], ['Antigravity', 'AI agent', 'var(--purple-soft)'], ['GitHub', 'git push', 'var(--blue-soft)'], ['LIVE', 'nama.github.io', 'var(--lime)']];
     document.getElementById('flow').innerHTML = flow.map(([t, s, bg], i) => `<div class="node" style="animation-delay:${0.15 + i * 0.2}s"><span class="n" style="background:${bg}">${i + 1}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('');
   }
   </script>
