@@ -753,20 +753,16 @@
     return svg(s, 'Perbandingan edit di github.com dan di editor');
   };
   V.gitInstall = () => {
-    let s = text(400, 40, 'Cek Git, lalu isi identitas (1× per laptop)', { size: 17, weight: 700, anchor: 'middle', font: 'disp' });
-    s += pop(term(60, 64, 680, 250, [
+    let s = text(400, 40, 'Install Git, lalu cek versinya', { size: 17, weight: 700, anchor: 'middle', font: 'disp' });
+    s += pop(term(120, 70, 560, 150, [
       ['$ git --version', '#f1ebe1'],
       ['git version 2.x.x', '#6cc485'],
-      ['', ''],
-      ['$ git config --global user.name "Rani Desain"', '#f1ebe1'],
-      ['$ git config --global user.email "rani@email.com"', '#f1ebe1'],
-      ['$ git config --global --list', '#f1ebe1'],
-      ['user.name=Rani Desain   user.email=rani@email.com', '#6cc485'],
-    ], { title: 'Terminal (Mac) / Git Bash (Windows)', delay: .2 }), 0);
-    s += pop(rect(60, 334, 330, 82, { fill: 'card', rx: 12 }) + text(78, 362, 'Mac', { size: 14, weight: 700, font: 'disp' }) + text(78, 384, 'Belum ada Git? Muncul tawaran', { size: 12, fill: 'ink-2' }) + text(78, 402, 'install Command Line Tools → Install', { size: 12, fill: 'ink-2' }), 2.6);
-    s += pop(rect(410, 334, 330, 82, { fill: 'card', rx: 12 }) + text(428, 362, 'Windows', { size: 14, weight: 700, font: 'disp' }) + text(428, 384, 'Install Git for Windows (git-scm.com)', { size: 12, fill: 'ink-2' }) + text(428, 402, 'pilihan default, lalu buka Git Bash', { size: 12, fill: 'ink-2' }), 2.8);
+    ], { title: 'Terminal (Mac) / Git Bash (Windows)', delay: .3, step: .6 }), 0);
+    s += pop(rect(250, 232, 300, 34, { fill: 'green-soft', stroke: 'green', rx: 17 }) + check(272, 249, 9) + text(290, 254, 'Muncul angka versi = berhasil', { size: 12.5, weight: 700, fill: 'green' }), 1.4);
+    s += pop(rect(60, 292, 330, 120, { fill: 'card', rx: 12 }) + text(78, 322, 'Mac', { size: 14, weight: 700, font: 'disp' }) + text(78, 346, 'Ketik git --version di Terminal.', { size: 12, fill: 'ink-2' }) + text(78, 366, 'Belum ada? Muncul tawaran install', { size: 12, fill: 'ink-2' }) + text(78, 386, 'Command Line Tools → Install.', { size: 12, fill: 'ink-2' }), 1.8);
+    s += pop(rect(410, 292, 330, 120, { fill: 'card', rx: 12 }) + text(428, 322, 'Windows', { size: 14, weight: 700, font: 'disp' }) + text(428, 346, 'Install Git for Windows (git-scm.com),', { size: 12, fill: 'ink-2' }) + text(428, 366, 'pilihan default. Lalu buka Git Bash', { size: 12, fill: 'ink-2' }) + text(428, 386, 'dan ketik git --version.', { size: 12, fill: 'ink-2' }), 2);
     s += caption();
-    return svg(s, 'Cek versi Git dan isi nama serta email');
+    return svg(s, 'Install Git dan cek versi');
   };
   V.cloneFlow = () => {
     let s = text(400, 40, 'git clone = download repo ke laptop', { size: 17, weight: 700, anchor: 'middle', font: 'disp' });

@@ -409,7 +409,7 @@ const MODULES = [
   {
     id: 'tools', title: 'Install Git & Antigravity', color: '#7a63c9', minutes: '15–35', level: 'Praktik',
     sub: 'Siapkan laptop: Git untuk kirim file ke GitHub, Antigravity untuk AI agent. Kita install bersama.',
-    learn: ['Git terpasang dan identitas terisi', 'Siap login GitHub dari laptop', 'Antigravity terpasang', 'Login Antigravity selesai'],
+    learn: ['Git terpasang (git --version)', 'Siap login GitHub dari laptop', 'Antigravity terpasang', 'Login Antigravity selesai'],
     steps: [
       {
         title: 'Install Git', short: 'Git', tag: 'praktik', visual: 'gitInstall', learn: 0,
@@ -417,18 +417,10 @@ const MODULES = [
 <ol>
 <li><strong>Windows:</strong> download <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git for Windows</a>, install dengan pilihan bawaan (klik Next sampai selesai). Paket ini sudah berisi <em>Git Credential Manager</em> untuk login GitHub.</li>
 <li><strong>Mac:</strong> buka <strong>Terminal</strong>, ketik <code>git --version</code>, Enter. Jika muncul tawaran install <em>Command Line Tools</em>, klik <strong>Install</strong>, tunggu selesai.</li>
-<li>Cek: ketik <code>git --version</code> di Terminal / Git Bash. Muncul angka versi = berhasil.</li>
+<li>Cek: buka Terminal (Mac) / Git Bash (Windows), ketik <code>git --version</code>, Enter. Muncul <code>git version 2.x.x</code> = berhasil.</li>
 </ol>`,
+        key: 'Nama dan email untuk commit tidak perlu diisi manual. Agent mengeceknya saat push pertama dan akan bertanya jika masih kosong.',
         copy: [{ label: 'Cek Git', text: 'git --version' }],
-      },
-      {
-        title: 'Isi identitas Git', short: 'Identitas', tag: 'praktik', visual: 'gitInstall', learn: 0,
-        body: `<p>Setiap commit mencatat siapa yang membuatnya. Isi 1 kali per laptop.</p>
-<ol>
-<li>Buka Terminal (Mac) / Git Bash (Windows).</li>
-<li>Tempel 2 baris di bawah. Ganti nama, dan pakai <strong>email akun GitHub</strong> kamu.</li>
-</ol>`,
-        copy: [{ label: 'Isi identitas Git (ganti nama & email)', text: 'git config --global user.name "Nama Kamu"\ngit config --global user.email "email-github@kamu.com"' }],
       },
       {
         title: 'Siapkan login GitHub', short: 'Login GitHub', tag: 'praktik', visual: 'agLogin', learn: 1,
@@ -555,10 +547,13 @@ const MODULES = [
       {
         title: 'Download starter kit', short: 'Starter kit', tag: 'praktik', visual: 'starterKit', learn: 0,
         body: `<p><a class="dl-btn" href="assets/starter-kit-workshop.zip" download="starter-kit-workshop.zip">⬇ Download starter-kit-workshop.zip (5 MB)</a></p>
+<p><a class="dl-btn" href="assets/images.zip" download="images.zip">⬇ Download images.zip (1,5 MB)</a></p>
+<p>Isi <code>images.zip</code>: 10 gambar contoh yang sudah di-crop dan diberi nama sesuai aturan. Belum punya foto sendiri? Pakai ini dulu.</p>
 <ol>
-<li>Download file zip di atas.</li>
+<li>Download kedua file zip di atas.</li>
 <li>Extract: <strong>Mac</strong> klik 2× file zip. <strong>Windows</strong> klik kanan → <strong>Extract All</strong>.</li>
 <li>Pindahkan folder <code>starter-kit-workshop</code> ke tempat yang mudah dicari, contoh <code>Documents</code>.</li>
+<li>Extract <code>images.zip</code>, lalu salin semua isi folder <code>images</code> ke <code>starter-kit-workshop/assets/images/</code>.</li>
 </ol>
 <p>Isi folder: desain (<code>design/desain-home.png</code>), aturan untuk agent (<code>AGENTS.md</code>), dan struktur file website.</p>`,
         warn: 'Windows: jangan buka folder langsung dari dalam zip. Extract dulu, kalau tidak agent tidak bisa menulis file.',
@@ -605,6 +600,7 @@ const MODULES = [
       {
         title: 'Ganti foto', short: 'Foto', tag: 'praktik', visual: 'agPhotos', learn: 4,
         body: `<ol>
+<li>Sudah salin isi <code>images.zip</code>? Website langsung memakai gambar contoh. Ganti satu per satu dengan foto kamu nanti.</li>
 <li>Ganti nama foto kamu sesuai daftar di bawah (huruf kecil, akhiran <code>.jpg</code>).</li>
 <li>Salin ke folder <code>assets/images/</code>.</li>
 <li>Refresh browser. Foto kamu menggantikan placeholder.</li>
